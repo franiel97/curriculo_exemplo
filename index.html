@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title></title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+<text y='50' font-size='50'>👨🏼‍🔧</text>
+</svg>">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icons/css/flag-icons.min.css">
+
+
+<style>
+
+:root{
+--orange:#f97316;
+--yellow:#facc15;
+--brown:#6c3c0c;
+
+--bg-light:#e6e2d3;
+--panel-light:#f5f1e6;
+--border-light:#7c7c7c;
+--text-light:#1c1c1c;
+
+--bg-dark:#020617;
+--panel-dark:#020617;
+--border-dark:#1e293b;
+--text-dark:#e5e7eb;
+}
+
+
+*{
+	box-sizing:border-box;
+}
+
+body{
+	font-family:Segoe UI,Arial;
+	background:var(--bg-light);
+	color:var(--text-light);
+	transition:.3s;
+}
+
+/* DARK MODE */
+
+body.dark{
+	background:var(--bg-dark);
+	color:var(--text-dark);
+}
+
+
+.top-actions{
+position: relative;
+    top: 40px;
+    right: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+    justify-content: flex-end;
+}
+
+.top-actions button{
+	padding: 10px 10px;
+	border-radius:25px;
+	border:none;
+	cursor:pointer;
+	font-weight:bold;
+	background:linear-gradient(135deg,var(--orange),var(--yellow));
+}
+
+
+.container{
+	max-width:1200px;
+	margin:auto;
+    padding: 0px 15px;
+}
+
+.header{
+	background:linear-gradient(135deg,#d6d2c4,#f5f1e6);
+	border:4px solid var(--orange);
+	border-radius:25px;
+	padding:10px;
+	/*display:grid;*/
+	/*grid-template-columns:8fr 1fr;*/
+	position:relative;
+}
+
+body.dark .header{
+	background:linear-gradient(135deg,#020617,#1e293b);
+}
+
+.header h1{
+	margin:0;
+	color:var(--orange);
+	font-size: 4em;
+	text-align: center;
+	}
+	
+.header p{
+	text-align: center;
+	}
+
+.local{
+	font-size:14px;
+	text-align: center;	
+}
+
+.objetivo{
+	font-size: 16px;
+    text-align: center;
+    border: 2px dashed var(--orange);
+    border-radius: 20px;
+	margin: 0 50px;
+	}
+.objetivo h3{
+	margin: 5px !important;
+	}	
+.gear{
+	position: absolute;
+    right: 45px;
+    /* bottom: 125px; */
+    font-size: 60px;
+	color:var(--brown);
+	animation:spin 6s linear infinite;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.grid{
+	display:grid;
+	grid-template-columns:1fr 3fr;
+	gap:10px;
+	margin-top:10px;
+}
+
+.grid-perfil{
+	margin-top:10px;
+}
+
+.card{
+	background:var(--panel-light);
+	border:3px solid var(--border-light);
+	border-radius:25px;
+	padding:10px;
+	margin-bottom:8px;
+}
+
+.card h2{
+	margin:2px 0;
+	color:#5c4b1a;
+	font-size:18px;
+	text-transform:uppercase;
+}
+
+.card-obj{
+	background:var(--panel-light);
+	border:4px solid var(--orange);
+	border-radius:25px;
+	padding:10px;
+	margin-bottom:8px;
+	color: var(--dark);
+}
+
+.card-obj h2{
+	margin:2px 0;
+	color:#5c4b1a;
+	font-size:18px;
+	text-transform:uppercase;
+}
+
+body.dark .card{
+	background:var(--panel-dark);
+	border-color:var(--border-dark);
+}
+
+body.dark .card-obj{
+	background:var(--panel-dark);
+	border-color:var(--orange);
+}
+
+body.dark .card h2{color:var(--yellow)}
+
+body.dark .card-obj h2{color:var(--yellow)}
+
+.contact{
+	border:2px dashed var(--orange);
+	border-radius:25px;
+	padding:10px;
+	margin-bottom:10px;
+	text-align:center;
+	cursor:pointer;
+	font-size: 12px;
+}
+
+.contact:hover{
+    background: rgba(249,115,22,.15);
+    box-shadow: 0 0 15px rgba(249,115,22,.4);
+}
+
+.card p {
+	margin: 5px;
+}
+
+.timeline{
+	border-left:3px solid var(--orange);
+	padding-left:15px;
+	border-radius: 5px;
+}
+
+.job p{margin:4px;font-size:14px}
+
+.dock{display:none}
+
+@media(max-width:800px){
+    .grid{grid-template-columns: 1fr;}
+    .header{
+        display: block;
+        }
+
+    .header h1{
+	    font-size: 2.4em;
+        }
+    .top-actions{display:none}
+	.objetivo{
+		font-size: 14px;
+		margin: 0 20px;
+		}
+    .dock{
+	    display:flex;
+	    position:fixed;
+	    bottom:15px;
+	    left:50%;
+	    transform:translateX(-50%);
+	    gap:10px;
+	    padding: 6px 10px;
+	    border-radius:40px;
+	    border:2px dashed var(--orange);
+	    /*background:rgba(--bg-light .8);*/
+	    backdrop-filter:blur(4px);
+	    cursor: pointer;
+    }
+
+    .dock button{
+	    width:50px;
+	    height: 50px;
+	    border-radius:50%;
+	    border:none;
+	    color:#fff;
+	    font-size:22px;
+	    cursor: pointer;
+    }
+
+    .gear{
+		position: absolute;
+        /* bottom: 5px; */
+        font-size: 50px;
+        /* right: 5px;*/
+    }
+
+    .dock button:nth-child(1){background:#22c55e}
+    .dock button:nth-child(2){background:#22c55e;color:#000}
+    .dock button:nth-child(3){background:#0ea5e9}
+    .dock button:nth-child(4){background:#ef4444}
+    .dock button:nth-child(5){background:#facc15;color:#000}
+
+}
+
+@media(max-width:520px){
+	.gear{
+	    position:absolute;
+	    bottom: 95px;
+	    font-size: 60px;
+	    animation:spin 6s linear infinite;
+	}
+    .header h1{
+        font-size: 1.9em;
+    }
+
+}
+
+@media(max-width:475px){
+	.gear{
+       display:none;
+	}
+    .header {
+    text-align: center;    
+    }
+    .grid-perfil p{
+    text-align: justify;        
+    }
+
+
+}
+
+.copy {
+    margin: 40px 0 -10px 0;
+}
+.copy p{
+    text-align:center;       
+    font-size:12px
+}
+
+
+/* IMPRESSÃO A4 */
+@media print {
+
+    /* Página A4 */
+    @page {
+        size: A4;
+        margin: 4mm;
+    }
+    .grid{grid-template-columns: 1fr;}
+    /* Reset geral para impressão */
+    * {
+        animation: none !important;
+        transition: none !important;
+        box-shadow: none !important;
+    }
+
+    html, body {
+        width: 210mm;
+        height: 297mm;
+        background: #fff !important;
+        color: #000 !important;
+        font-size: 12px;
+    }
+
+    /* Força layout desktop */
+    .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 auto !important;
+    }
+
+    .grid {
+        display: grid !important;
+        grid-template-columns: 1fr 3fr !important;
+        gap: 6px !important;
+    }
+
+    .header {
+        background: #fff !important;
+        border: 2px solid var(--orange) !important;
+        border-radius: 20px !important;
+        page-break-inside: avoid;
+        text-align: center;
+        padding: 0px !important;
+		margin: 0px !important;
+		
+    }
+	.objetivo{
+	        padding-bottom: 4px !important;
+	}
+
+    /* Tipografia */
+    .header h1 p{
+     margin: 0px !important;
+	 padding: 0px !important;
+
+	}
+	
+	h1 {
+        color: #f97316 !important;
+        font-size: 3em !important;
+    }
+
+    h2 {
+        color: #42381b !important;
+        font-size: 14px !important;
+        margin: 2px 0;
+        padding-left: 2px;
+        text-transform: uppercase;
+    }
+	
+   .objetivo {
+        font-size: 14px !important;
+		margin: 4px 50px;
+    }
+	.objetivo h3{
+		margin: 0px !important;
+	}	
+    p {
+		font-size: 12px;
+		margin: 0.5px !important;
+    }
+
+    /* Cards */
+    .card {
+        background: #fff !important;
+        border: 2px solid #7c7c7c !important;
+        border-radius: 20px !important;
+    }
+	
+    .card-obj {
+		border: 2px solid var(--orange) !important;
+	}
+	
+    .timeline {
+        border-left: 2px solid #f97316 !important;
+        padding-left: 12px;
+    }
+
+    .job {
+        page-break-inside: avoid;
+        padding-bottom: 2px;
+    }
+
+    /* Remove elementos interativos/visuais */
+    .gear,
+    .top-actions,
+    .dock,
+    button,
+    .copy,
+    [role="button"],
+    a[href]:after {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* Garante modo claro */
+    body.dark,
+    body.print-light {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    body.dark .card,
+    body.dark .header {
+        background: #fff !important;
+        border-color: #7c7c7c !important;
+        color: #000 !important;
+    }
+}
+
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+	<div class="top-actions">
+			<button onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Tema</button>
+			<button onclick="printPDF()"><i class="fa-solid fa-file-pdf"></i> Imprimir em PDF</button>
+	</div>
+<div class="header">
+<div>
+	<h1 id="nome">José Smith Lee</h1>
+		<div class="local"><p>📍 São José - ES	<span class="fi fi-br"></span></p></div> 
+	<div class="objetivo">
+		<h3>✨ Operador de Máquina Industrial | Linha de Produção </h3>
+		<!--<p>🚧 Meu objetivo é atuar como Operador de Máquina Industrial, contribuindo com produtividade, segurança, qualidade e eficiência em ambientes de alta performance.</p>
+		-->
+	</div>
+
+</div>
+		
+</div>
+
+	<div class="grid-perfil">
+	
+		<div class="card">
+			<h2>Perfil Profissional</h2>
+				<p> Sou profissional da área industrial com cerca de 3 anos de experiência em operação de máquinas e linhas de produção.
+					Atuo com foco em segurança, qualidade e eficiência, possuo perfil proativo, facilidade de aprendizado e alto senso de
+					responsabilidade. Tenho experiência em manutenção preventiva e corretiva, além de vivência com máquinas de envase, mistura
+					de fibra óptica, prensa, solda industrial e montagem automotiva.
+				</p>
+		</div>
+	</div>
+
+	<div class="grid">
+
+	<div>
+		<div class="card-obj">
+			<h2>Objetivo</h2>
+				<p>🚧 Meu objetivo é atuar como Operador de Máquina Industrial, contribuindo com produtividade, segurança, qualidade e eficiência em ambientes de alta performance.</p>
+		</div>
+		<div class="card">
+			<h2>Contato</h2>
+				<div class="contact" onclick="whatsapp()"> <i class="fa-solid fa-phone" style="color: #0ea5e9"></i> <i class="fa-brands fab fa-whatsapp" style="color: green"></i>  (11) 49851-6000</div>
+				<div class="contact" onclick="whatsapp2()"> <i class="fa-solid fa-phone" style="color: #0ea5e9"></i> <i class="fa-brands fab fa-whatsapp" style="color: green"></i>  (11) 243859-6801</div>
+				<div class="contact" onclick="email()"> <i class="fa-solid fa-envelope" style="color: #ef4444"></i>  smithlee@xmail.com</div>
+		</div>
+
+		<div class="card">
+			<h2>Formação</h2>
+				<p> • Ensino Médio Completo</p>
+			<h2>Cursos</h2>
+				<p> • Informática Básica (Pacote Office - para atividades administrativas e Internet)</p>
+		</div>
+
+	</div>
+
+<div>
+
+<div class="card">
+<div> <h2>Experiência Profissional <!--<i class="fa-solid fa-gear gear">--></i></h2> </div>
+
+<div class="timeline">
+
+<div class="job">
+    <strong>CIMED</strong> — (Jul/2023 ⮕ Ago/2024)<br><strong>Cargo:</strong> Operador de Máquina I e II<br>
+	    <p> • Operação de máquinas de envase no setor produtivo.</p>
+	    <p> • Monitoramento contínuo dos processos produtivos.</p>
+	    <p> • Controle de materiais e insumos.</p>
+	    <p> • Atuação com foco em segurança, qualidade e produtividade.</p>
+</div>
+<div class="job">
+<strong>HT Cabos e Tecnologia Ltda.</strong> — (Jan/2023 ⮕ Mai/2023)<br><strong>Cargo:</strong> Operador de Máquina II<br>
+	<p>• Operação de máquina de mistura de fibra óptica – Modelo SZ.</p>
+	<p>• Monitoramento do processo produtivo.</p>
+	<p>• Execução de manutenção básica e preventiva.</p>
+	<p>• Preenchimento de checklists e controles operacionais.</p>
+</div>
+<div class="job">
+<strong>Aethra Sistemas Automotivos</strong> — (Fev/2023 ⮕ Jun/2022)<br><strong>Cargo:</strong> Montador de Veículos - Linha de Produção<br>
+	<p>• Montagem e ajustes técnicos de peças e componentes automotivos.</p>
+	<p>• Controle de materiais e organização do posto de trabalho.</p>
+	<p>• Inspeção de qualidade com foco em precisão e acabamento.</p>
+</div>
+<div class="job">
+<strong>Beco da Pamonha Comércio e Lanchonete</strong> — (Mar/2020 ⮕ Ago/2021)<br><strong>Cargo:</strong> Operador de Máquina<br>
+    <p> • Operação de máquinas para preparo de alimentos.</p>
+    <p> • Limpeza e higienização de máquinas e área de produção.</p>
+    <p> • Atuação seguindo normas de higiene e controle de qualidade.</p>
+</div>
+<div class="job">
+<strong>Tntech Serviços para Automação Predial e Telecom Ltda.</strong> — (Ago/2014 ⮕ Ago/2017)<br><strong>Cargo:</strong> Técnico de Manutenção e Eletrônica<br>
+    <p> • Instalação e suporte a sistemas de automação predial.</p>
+    <p> • Diagnóstico e reparo de falhas técnicas.</p>
+    <p> • Configuração e testes de equipamentos eletrônicos.</p>
+    <p> • Atendimento conforme normas técnicas e de segurança.</p>
+</div>
+<div class="job">
+<strong>Madrigal Comércio e Serviços em Drywall Ltda.</strong> — (Jul/2011 ⮕ Mar/2014)<br><strong>Cargo:</strong> Montador<br>
+    <p> • Montagem de estruturas em drywall (paredes, forros e acabamentos)</p>
+    <p> • Leitura e interpretação de projetos técnicos.</p>
+    <p> • Atuação com foco em qualidade, prazos e segurança.</p>
+</div>
+<div class="job">
+<strong>Rio Branco Alimentos S/A.</strong> — (Nov/2008 ⮕ Nov/2009)<br><strong>Cargo:</strong> Auxiliar Industrial <br>
+    <p> • Apoio nas atividades da linha de produção industrial.</p>
+    <p> • Abastecimento de máquinas e esteiras.</p>
+    <p> • Organização e limpeza do ambiente produtivo.</p>
+</div>
+<div class="job">
+<strong>WLS Pneumáticos e Moto - Indústria e Comércio Ltda.</strong> — (Fev/2007 ⮕ Jul/2008)<br><strong>Cargo:</strong> Conferente e Almoxarife  <br>
+    <p> • Organização, controle, registros de entradas e saídas de estoque no almoxarifado.</p>
+    <p> • Separação e distribuição de materiais conforme requisições.</p>
+    <p> • Apoio no inventário e controle de perdas, com foco em organização, precisão e controle.</p>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<div class="copy">
+			<p>Desenvolvido por: <a href="https://wa.me/5511992091856?text=$Olá, Franiel Tech!" style="color: #f97316;">Franiel.Tech | 2026</a></p>
+</div>
+
+<div class="dock">
+    <button onclick="whatsapp()"><i class="fa-brands fa-whatsapp"></i></button>
+    <button onclick="whatsapp2()"><i class="fa-brands fa-whatsapp"></i></button>
+	<button onclick="email()"><i class="fa-solid fa-envelope"></i></button>
+    <button onclick="printPDF()"><i class="fa-solid fa-file-pdf"></i></button>
+    <button onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+</div>
+
+<script>
+
+const savedTheme = localStorage.getItem("theme");
+if(savedTheme==="dark") document.body.classList.add("dark");
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+localStorage.setItem("theme",document.body.classList.contains("dark")?"dark":"light");
+}
+
+function whatsapp() {
+	const numero = "55112438596801";
+	const mensagem = encodeURIComponent("Olá, Lee!");
+	const link = `https://wa.me/${numero}?text=${mensagem}`;
+	window.open(link, "_blank");
+}
+	
+function whatsapp2(){
+	const numero = "55112438596801";
+	const mensagem = encodeURIComponent("Olá, Smith!");
+	const link = `https://wa.me/${numero}?text=${mensagem}`;
+	window.open(link, "_blank");
+}
+
+function email(){
+window.location.href="mailto:smithlee@xmail.com";
+}
+
+function printPDF() {
+  document.body.classList.add("print-light");
+  window.print();
+  document.body.classList.remove("print-light");
+}
+
+  const elementoTitulo = document.getElementById('nome');
+
+  function atualizarTitulo() {
+    document.title = ('Currículo | ' + elementoTitulo.textContent.trim());
+  }
+	
+  // Define o título assim que a página carrega
+  atualizarTitulo();
+
+  // Observa mudanças no conteúdo do elemento e atualiza o título automaticamente
+  const observer = new MutationObserver(atualizarTitulo);
+  observer.observe(elementoTitulo, { 
+    childList: true,   // mudanças no texto/filhos
+    characterData: true, 
+    subtree: true 
+  });
+</script>
+</body>
+</html>
